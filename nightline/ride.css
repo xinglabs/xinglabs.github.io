@@ -695,3 +695,6 @@ body.typing .vignette{background:#03102788}
 .download-setting .setting{border-bottom:0;min-height:50px;padding-bottom:5px}
 #paper #offlineHint{font-size:12px;line-height:1.6;letter-spacing:0}
 #offlineSwitch[aria-busy=true] b{animation:pulse .96s alternate infinite}
+
+#sound[aria-busy=true] i,#seatSound[aria-busy=true] i,.fetching #seatCity,.fetching #code{animation:pulse .7s ease-in-out infinite alternate}
+.fetching #seatCity,.fetching #code{color:#ffdfa8}

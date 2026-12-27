@@ -22,8 +22,12 @@
   <link rel="apple-touch-icon" href="./touch-192.png">
   <meta name="apple-mobile-web-app-title" content="夜行线">
   <link rel="preload" href="./media/stations.woff2" as="font" type="font/woff2" crossorigin>
+  <script id="early-stock">
+    if(window.DecompressionStream && window.WebGL2RenderingContext)
+      window.NIGHT_STOCK=fetch('./media/xl06.bin').catch(()=>null)
+  </script>
   <link rel="stylesheet" href="./ride.css">
-  <script defer src="./ride.js"></script>
+  <script defer fetchpriority="high" src="./ride.js"></script>
 </head>
 <body data-state="ready">
 <main id="platform">
@@ -66,7 +70,7 @@
   <div id="darkroom" aria-hidden="true"></div>
   <div class="desk hud">
     <div class="action-row">
-      <span class="hint"><i data-i="look"></i><span id="hintText">拖动旋转 · 滚轮缩放</span></span>
+      <span class="hint"><i data-i="look"></i><span id="hintText">列车进站中…</span></span>
       <time id="detailCount"></time>
       <button type="button" id="homePose" hidden><i data-i="back"></i>默认视角</button>
       <span class="spacer"></span>
