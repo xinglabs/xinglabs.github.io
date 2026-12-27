@@ -765,6 +765,15 @@ body.typing .vignette{background:#03102788}
  .tripLink small{font-size:11px;margin-left:10px}
  .tripLink span i{font-size:14px}
 }
+@media(min-height:536px) and (max-height:695px) and (min-width:560px){
+ #sheet[data-kind=explore]{width:min(clamp(482px,calc(175dvh - 380px),650px),calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+ #sheet[data-kind=explore] .inner{padding:14px 20px 19px}
+ #sheet[data-kind=explore] .sheet-heading{margin:0 1px 12px}
+ #sheet[data-kind=explore] #sheet-title{font-size:22px}
+ .tripGrid{gap:12px}
+ .tripLink span{margin:10px 14px 2px;font-size:16px}
+ .tripLink small{font-size:12px;margin:0 14px 12px}
+}
 @media(max-height:535px) and (min-width:560px){
  #sheet[data-kind=explore]{width:min(814px,calc(100vw - 30px));max-height:calc(100dvh - 24px)}
  #sheet[data-kind=explore] .inner{padding:12px 16px 19px}
