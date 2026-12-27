@@ -33,7 +33,7 @@
    <span>NIGHTLINE<small>旅行收藏册</small></span>
   </a>
   <nav id="primary" aria-label="收藏册目录">
-   <a href="#departures">旅行</a><a href="#cinema">短片</a><a href="#pictures">画廊</a><a href="#atelier">工坊</a>
+   <a href="#departures">旅行</a><a href="#cinema">短片</a><a href="#pictures">画廊</a><button data-post aria-haspopup="dialog" title="写明信片  P">邮局</button><a href="#atelier">工坊</a>
   </nav>
   <nav id="tools" aria-label="收藏册工具">
     <button class="bubble" id="sound" aria-pressed="false" title="打开海浪声和车铃  M" aria-label="打开海浪声和车铃"><i data-mark="quiet"></i></button>
@@ -160,6 +160,15 @@
    </div>
    <section id="rack" aria-label="照片，向左右滚动查看更多"></section>
    <div class="albumFoot"><p id="format"></p><button data-web data-browse class="link">看大图 <i data-mark="wide"></i></button></div>
+   <article id="postLink">
+    <button data-post aria-label="去月见湾邮局写明信片"><img data-src="letter" alt="绿皮写字台上的明信片、猫爪印章和钢笔"></button>
+    <div>
+     <p class="sectionID">NIGHTLINE<span></span>POST</p>
+     <h3>寄一片海给你</h3>
+     <p>选一张风景，写几句话，请猫站长盖个章。存下来发给朋友，或折一张纸质明信片。</p>
+     <button data-post id="writeMail" class="pill dark"><i data-mark="post"></i>写明信片<i data-mark="forward"></i></button>
+    </div>
+   </article>
   </div>
  </section>
  <section class="block sand" id="atelier">
@@ -228,6 +237,7 @@
  <div class="ticketFoot">
   <button id="saveTicket"><i data-mark="keepMap"></i>存成图片</button>
   <button id="shareTicket"><i data-mark="chain"></i>复制链接</button>
+  <button data-post="0" id="writeTicket"><i data-mark="post"></i>写信</button>
   <button data-shelf><i data-mark="ticket"></i>看全部</button>
  </div>
  <input type="text" readonly hidden aria-label="旅行签网址" id="address">
@@ -270,8 +280,99 @@
   <a href="#atelier"><span>04</span>工坊<i data-mark="moreDown"></i></a>
 
   <a data-web data-path="ride"><i data-mark="train"></i>回到车站<i data-mark="north"></i></a>
+  <button data-post><i data-mark="post"></i>写明信片<i data-mark="forward"></i></button>
   <button data-shelf><i data-mark="ticket"></i>我的旅行签<i data-mark="forward"></i></button>
  </nav>
+</dialog>
+<dialog id="postroom" aria-labelledby="mailHeading">
+ <div id="blotter">
+  <div id="cardSpace">
+   <div id="paperFlip" role="group" aria-label="明信片预览">
+    <div id="sideA"><canvas id="postFront" width="1500" height="1000" role="img" aria-label="正面风景"></canvas></div>
+    <div id="sideB"><canvas id="postBack" width="1500" height="1000" role="img" aria-label="背面留言"></canvas><canvas id="penLayer" width="1500" height="1000" aria-hidden="true"></canvas><img id="stampHit" hidden alt=""></div>
+   </div>
+  </div>
+  <div id="glass" hidden aria-hidden="true"></div>
+  <div id="penTools" hidden>
+   <button id="penUndo" title="撤销一笔" aria-label="撤销一笔"><i data-mark="undo"></i></button>
+   <button id="penRedo" title="恢复一笔" aria-label="恢复一笔"><i data-mark="redo"></i></button>
+   <button id="penWeight" aria-label="切换笔尖粗细"><span></span>细笔</button>
+   <button id="penDone"><i data-mark="finish"></i>画好了</button>
+  </div>
+  <div id="turnTools">
+   <button id="turnPaper"><i data-mark="flip"></i><span>翻到背面</span></button>
+   <div id="readTools" hidden><button id="readMinus" aria-label="缩小" title="缩小"><i data-mark="minus"></i></button><button id="readFit" aria-label="还原大小" title="还原大小">100%</button><button id="readPlus" aria-label="放大" title="放大"><i data-mark="plus"></i></button></div>
+   <button id="inspect" aria-label="放大预览" title="放大预览"><i data-mark="wide"></i></button>
+  </div>
+  <button id="closeInk" class="bubble" aria-label="收起预览" title="收起预览" hidden><i data-mark="close"></i></button>
+  <span id="propTip" hidden aria-hidden="true"></span>
+  <button id="paperWait" hidden>正在装裱…</button>
+ </div>
+ <div id="stationery">
+  <div class="postTitle">
+   <div><p class="sectionID">NIGHTLINE<span></span>POST</p><h2 id="mailHeading">月见湾邮局</h2></div>
+   <button class="bubble" data-close id="postClose" aria-label="收起邮局" title="收起邮局"><i data-mark="close"></i></button>
+  </div>
+  <nav id="postSteps" aria-label="制作明信片">
+   <button data-step="0"><b>1</b>选景</button><button data-step="1"><b>2</b>写信</button><button data-step="2"><b>3</b>盖章</button><button data-step="3"><b>4</b>保存</button>
+  </nav>
+  <div id="fields">
+   <div class="mailPanel" id="chooseArt">
+    <div class="fieldTop"><h3>正面纸色</h3><button class="quietWord" id="chooseOwn" title="照片只在本页处理"><i data-mark="camera"></i>用自己的照片</button></div>
+    <input hidden id="fromDisc" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif">
+    <div id="sheetTones" role="group" aria-label="纸色"></div>
+    <div id="personalPhoto" hidden>
+     <div class="personalRow"><button id="usePhoto"><img id="photoCrop" alt=""><span>我的照片</span></button><button id="dropPhoto" class="quietWord">移除</button></div>
+     <div id="tellPhoto">
+      <label class="writingLine"><span>地点</span><input id="postPlace" type="text" maxlength="12" autocomplete="off" placeholder="旅途一角"></label>
+      <label class="writingLine"><span>题字</span><input id="postTitle" type="text" maxlength="24" autocomplete="off" placeholder="想和你一起看"></label>
+     </div>
+     <p class="fieldHint">照片只在本页处理，刷新会清空。</p>
+    </div>
+    <div class="fieldTop"><label for="frameZoom">取景</label><button class="quietWord" id="resizePhoto" aria-pressed="false">看全图</button><button class="quietWord" id="recenter">居中</button><span id="zoomPercent">100%</span></div>
+    <input id="frameZoom" type="range" min="100" max="200" step="1" value="100">
+    <p class="fieldHint" id="frameHint">拖动照片取景，轻点卡片翻面。</p>
+    <div class="fieldTop"><h3>岛上风景</h3><span id="photoSel"></span></div>
+    <div id="postRoll" role="group" aria-label="选择风景"></div>
+   </div>
+   <div class="mailPanel" id="words" hidden>
+    <label class="writingLine"><span>称呼</span><input id="receiver" aria-label="称呼" autocomplete="off" placeholder="给谁的信" maxlength="20" type="text"></label>
+    <div class="fieldTop"><label for="prose">留言</label><button class="quietWord" id="recover" hidden>恢复原文</button><button class="quietWord" id="starter"><i data-mark="die"></i>换一段</button></div>
+    <textarea id="prose" rows="5" autocomplete="off" spellcheck="false" maxlength="140" placeholder="有些话想写给你…" aria-describedby="lineHelp"></textarea>
+    <div id="lineHelp"><span id="tooMany" aria-live="polite">最多 7 行，可留空手绘</span><span id="typed"></span></div>
+    <label class="writingLine"><span>署名</span><input id="writer" aria-label="署名" autocomplete="off" placeholder="你的名字" maxlength="18" type="text"></label>
+    <div class="fieldTop"><h3>墨水颜色</h3><span id="inkName"></span></div>
+    <div class="inkBar"><div id="inkWells" role="group" aria-label="墨水"></div><button class="penStart" id="hand"><i data-mark="pen"></i><span>手绘</span></button></div>
+    <p class="fieldHint" id="penMessage">在留言区用手指、触控笔或鼠标画画。</p>
+   </div>
+   <div class="mailPanel" id="postmark" hidden>
+    <label class="writingLine"><span>日期</span><input type="date" id="dayPosted" aria-label="日期" min="1000-01-01" max="9999-12-31"></label>
+    <div class="fieldTop"><h3>车站邮票</h3><span id="stampName"></span></div>
+    <div id="postalOffices" role="group" aria-label="选择邮局"></div>
+    <div class="postToggle"><span>日期邮戳</span><button role="switch" id="cancelMark" aria-label="日期邮戳"><span></span></button></div>
+    <div class="postToggle"><span>猫站长印章</span><button role="switch" id="catMark" aria-label="猫站长印章"><span></span></button></div>
+    <div class="postToggle"><span>旅行签二维码</span><button role="switch" id="routeMark" aria-label="旅行签二维码"><span></span></button></div>
+    <button id="handstamp" class="penStart"><i data-mark="stamp"></i><span>请海苔盖章</span></button>
+    <p class="fieldHint" id="codeDesc">扫码能打开这张风景对应的旅行签。</p>
+   </div>
+   <div class="mailPanel" id="wrap" hidden>
+    <div class="fieldTop"><h3>带走这封信</h3><span id="finalCode"></span></div>
+    <div id="packed">
+     <button data-export="pair"><i data-mark="art"></i><span>双面长图<small>PNG · 2552 × 3418</small></span><i data-mark="keepMap"></i></button>
+     <button data-export="fold"><i data-mark="post"></i><span>会翻面的电子信<small>HTML · 用浏览器打开</small></span><i data-mark="keepMap"></i></button>
+     <button data-export="print"><i data-mark="doc"></i><span>对折明信片<small>PDF · 15 × 10 厘米</small></span><i data-mark="keepMap"></i></button>
+    </div>
+    <div class="splitPhoto"><button data-export="front">只存正面 <i data-mark="keepMap"></i></button><button data-export="back">只存背面 <i data-mark="keepMap"></i></button></div>
+    <p class="fieldHint">单面图片是 2400 × 1600 的 PNG。电子信可以离线读，点卡片翻面。</p>
+    <details id="printGuide"><summary>怎么打印和对折？</summary><p class="fieldHint">A4 纵向单面打印，选 100% 原大。量一量底部横线，应为 50 毫米。沿四角裁出整张，顺着中间的虚线向后折，把两面空白粘起来。上半张倒放，折完就是正的。</p></details>
+    <p id="postPrivacy"><i data-mark="lock"></i><span>照片和留言只在此页处理，刷新会清空。若保留二维码，扫码只能打开旅行签。请自行决定把成品分享给谁。</span></p>
+   </div>
+  </div>
+  <div class="mailFoot">
+   <button id="postPrev" aria-label="上一步" class="bubble"><i data-mark="prev"></i></button>
+   <button id="postNext" class="pill"><span>写几句话</span><i data-mark="forward"></i></button>
+  </div>
+ </div>
 </dialog>
 <div id="status" role="status" hidden></div>
 <noscript>请打开 JavaScript 以浏览旅行收藏册。</noscript>
