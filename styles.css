@@ -116,3 +116,20 @@ body:not(.motion-off) .night-stage:has(.enter-link:hover,.night-scene:hover) .ni
  .night-copy .night-links .enter-link{font-size:12px;gap:17px}
  .night-copy .night-film{font-size:12px;letter-spacing:.09em}
 }
+
+.night-caption{z-index:3;bottom:4.45%;height:46px;gap:14px;font-family:var(--sans);font-size:13px;line-height:1;color:#efe9ea;letter-spacing:.14em;text-shadow:0 1px 8px #030207}
+.night-caption svg{color:#ff805f;transition:transform .45s}
+.night-caption small{color:#d9ced1;font-size:11px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.night-caption b{font:400 17px/1 var(--sans);transition:transform .32s}
+.night-caption:is(:hover,:focus-visible) span,.night-caption:is(:hover,:focus-visible) b{color:#ff967a}
+body:not(.motion-off) .night-caption:is(:hover,:focus-visible) b{transform:translate(2px,-2px)}
+body:not(.motion-off) .night-caption:is(:hover,:focus-visible) svg{transform:translateY(-3px)}
+@media(max-width:710px){
+ .night-copy{padding-bottom:86px}
+ .night-caption{bottom:12px;right:auto;left:0;gap:12px;font-size:12px}
+ .night-caption svg{width:34px}
+ .night-caption small{font-size:10px}
+}
+
+/* Keep the decorative orbits and word strip inside the scrolling page. */
+@supports(overflow-x:clip){body>main{overflow-x:clip}}

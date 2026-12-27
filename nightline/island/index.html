@@ -107,6 +107,67 @@
   </footer>
   <aside id="award" aria-live="polite" hidden><i data-icon="ok"></i><div><b id="awardLabel"></b><span id="badgeDetail"></span></div><strong id="points"></strong></aside>
 
+  <section id="cinema" aria-label="环岛一日，交互短片" data-page="poster" tabindex="-1" hidden>
+    <div id="silver" aria-hidden="true"></div>
+    <div id="filmTop" class="trim">
+      <button id="dayReturn" aria-keyshortcuts="Escape" class="glass" aria-label="退出放映，回环岛线" title="回环岛线  Esc"><i data-icon="back"></i><span>环岛线</span></button>
+      <div id="filmClock"><i data-icon="sun"></i><span>08:14</span></div>
+      <div id="filmActions">
+        <button class="glass" id="filmLink" title="复制链接" aria-label="复制链接"><i data-icon="chain"></i></button>
+        <button class="glass" id="filmStill" aria-keyshortcuts="K" title="保存这一帧  K" aria-label="保存这一帧"><i data-icon="camera"></i></button>
+        <button class="glass" id="filmMusic" aria-keyshortcuts="M" aria-label="原声" aria-pressed="true"><i data-icon="speaker"></i><span>原声</span></button>
+        <button class="glass" id="filmFull" aria-keyshortcuts="F" title="全屏  F" aria-label="全屏"><i data-icon="fullscreen"></i></button>
+      </div>
+    </div>
+    <div id="moviePoster">
+      <div class="filmCredit"><svg viewBox="0 0 145 82" fill="none" aria-hidden="true">
+        <path d="M36 46a34 34 0 0 1 68 0Z" fill="#ff7b51"/>
+        <path d="M6 46h128M27 62h86M47 76h46M99 8q15 0 21 13 7-17 22-18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg><span>NIGHTLINE</span><b></b>02:00<a id="filmVideo" href="../day/" aria-label="播放视频版" title="普通视频版，提供横版与竖版">视频版<span aria-hidden="true">↗</span></a></div>
+      <h2 id="posterTitle">环岛一日</h2>
+      <p id="filmText">跟着 06 号电车从清晨到入夜，途中可以换镜头。</p>
+      <div class="filmOptions">
+        <button id="playDay" aria-keyshortcuts="Space P" class="primary"><i data-icon="play"></i><span>开始放映</span></button>
+        <button id="pickDay" class="glass" aria-haspopup="dialog"><i data-icon="strips"></i><span>选片段</span></button>
+      </div>
+    </div>
+    <div id="filmControls" class="trim">
+      <div id="scenePosition"><span id="sceneNumber">01</span><h2 id="sceneName"></h2></div>
+      <div id="filmProgress">
+        <div id="sceneTrack"><div></div></div>
+        <input id="daySeek" type="range" min="0" max="120" step="0.001" value="0" aria-label="放映进度">
+        <div id="sceneHover" hidden aria-hidden="true"><div class="scenePrint"></div><span></span></div>
+      </div>
+      <div id="filmDeck">
+        <div class="filmButtons">
+          <button id="prevDay" aria-keyshortcuts="[" aria-label="上个片段" title="上个片段  ["><i data-icon="skipBack"></i></button>
+          <button id="toggleDay" aria-keyshortcuts="Space P" aria-label="播放" title="播放  空格"><i data-icon="play"></i></button>
+          <button id="nextDay" aria-keyshortcuts="]" aria-label="下个片段" title="下个片段  ]"><i data-icon="skipFwd"></i></button>
+        </div>
+        <div id="elapsed"><span>00:00</span><b>/</b>02:00</div>
+        <div class="lowerRight">
+          <button id="seats" aria-keyshortcuts="V" class="glass" aria-expanded="false" aria-controls="lensRow" title="切换机位  0 至 7"><i data-icon="shutter"></i><span>切换机位</span><i data-icon="down"></i></button>
+          <button id="scenes" aria-keyshortcuts="C" class="glass" aria-haspopup="dialog" title="选片段  C" aria-label="选片段"><i data-icon="strips"></i><span>选片段</span></button>
+        </div>
+      </div>
+    </div>
+    <div id="lensRow" class="glass" hidden role="group" aria-label="选择机位"></div>
+    <div id="filmWait" hidden role="status">正在准备原声…</div>
+    <div id="filmScrub" hidden><strong></strong><span></span></div>
+    <dialog id="reel" aria-labelledby="reelTitle">
+      <header>
+        <div><h2 id="reelTitle">选片段</h2><span>环岛一日　/　02:00</span></div>
+        <button id="reelClose" title="关闭  Esc" aria-label="关闭片段选择"><i data-icon="close"></i></button>
+      </header>
+      <div id="chapterRows"></div>
+    </dialog>
+    <dialog id="copyDay" aria-labelledby="copyPrompt">
+      <label id="copyPrompt" for="copyText">选中下方链接即可复制</label>
+      <input id="copyText" type="text" spellcheck="false" readonly>
+      <button id="copyClose" aria-label="关闭"><i data-icon="close"></i></button>
+    </dialog>
+  </section>
+
   <section id="loading" aria-live="polite">
     <div class="loaderMark"><svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
         <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -118,10 +179,12 @@
     <div class="boot"><div></div></div>
     <p>06 号电车正驶向月见湾</p>
   </section>
+  <noscript><p id="scriptOff">环岛线需要 JavaScript。<a href="../day/">直接看《环岛一日》视频版 ↗</a></p></noscript>
   <section id="failed" hidden>
     <img alt="环岛线的电车与港湾">
     <div><h2>环岛线</h2><p id="problem">三维场景没有载入，请检查浏览器是否支持 WebGL 2。</p>
-    <a href="../">回夜行线</a><button id="reload" class="primary">再试一次</button></div>
+    <a href="../">回夜行线</a><button id="reload" class="primary">再试一次</button>
+    <a id="fallbackFilm" href="../day/" hidden><i data-icon="play"></i>看《环岛一日》视频版</a></div>
   </section>
 
   <dialog id="sheet" aria-labelledby="sheetTitle">

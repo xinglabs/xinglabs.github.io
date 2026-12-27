@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c171e">
+  <title>环岛一日 · 夜行线放映室</title>
+  <meta name="description" content="电车、渡船与一小座岛。从 08:14 到 20:11，跟着 06 号电车，拜访四位猫站长。2 分钟动画短片，可选横版或竖版。">
+  <meta property="og:title" content="环岛一日 · 夜行线放映室">
+  <meta property="og:description" content="跟着 06 号电车，用两分钟走过小岛的一天。">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/island/cover.jpg">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/day/">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./day.css">
+  <script defer src="./day.js"></script>
+</head>
+<body>
+  <header id="mast">
+    <a id="home" href="../" title="回到夜行线">
+      <i data-icon="back"></i>
+      <svg viewBox="0 0 145 82" fill="none" aria-hidden="true">
+        <path d="M36 46a34 34 0 0 1 68 0Z" fill="#ff8250"/>
+        <path d="M6 46h128M27 62h86M47 76h46M99 8q15 0 21 13 7-17 22-18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span><b>夜行线</b>放映室</span>
+    </a>
+    <div id="utilities">
+      <a id="sister" href="../film/"><i data-icon="cinema"></i><b>沿途四站</b><small>00:52</small></a>
+      <button id="share" aria-label="复制当前片段链接" title="复制当前片段链接"><i data-icon="chain"></i></button>
+      <a class="switch" id="live" href="../island/#day" title="进入互动版，自由切换机位"><i data-icon="shutter"></i><span>互动版</span><i data-icon="jump"></i></a>
+    </div>
+  </header>
+  <main id="theater">
+    <section id="show" aria-label="影片">
+      <div id="stage" tabindex="-1">
+        <div id="matte" aria-hidden="true"></div>
+        <div id="frame">
+          <video playsinline preload="none" id="movie" aria-label="环岛一日" aria-describedby="summary"></video>
+          <p class="sr" id="summary">红色电车驶过拱桥。从海边到雪山，再回到亮灯的小镇。四位猫站长在站牌前挥手，末班渡船从桥洞下穿过。</p>
+          <button id="titleCard" aria-label="播放环岛一日">
+            <img id="cover" alt="">
+            <span id="intro">
+              <span id="eyebrow"><b></b><span>A DAY AROUND THE ISLAND</span></span>
+              <span id="title" role="heading" aria-level="1">环岛一日</span>
+              <span class="cta"><i data-icon="play"></i><strong>播放短片</strong><time>02:00</time></span>
+            </span>
+          </button>
+          <div id="wait" hidden role="status"><i></i><span>正在载入</span></div>
+          <button id="resume" hidden aria-label="继续播放"><i data-icon="play"></i></button>
+          <div id="error" hidden>
+            <p>这个版本没能载入，请重试或更换画幅。</p>
+            <button id="retry" class="cta">重新载入</button>
+          </div>
+        </div>
+      </div>
+      <footer id="transport">
+        <div id="tracking">
+          <button id="prev" title="上个片段  [" aria-label="上个片段" aria-keyshortcuts="["><i data-icon="skipBack"></i></button>
+          <button id="next" title="下个片段  ]" aria-label="下个片段" aria-keyshortcuts="]"><i data-icon="skipFwd"></i></button>
+          <button id="now" aria-label="定位当前片段">
+            <span id="counter">01</span><span id="caption">晨光落在岛上</span>
+          </button>
+        </div>
+        <div id="actions">
+          <button id="size" aria-label="更换画幅" title="换竖版  V" aria-keyshortcuts="V">
+            <i data-icon="portrait"></i><span>换竖版</span>
+          </button>
+          <button id="expand" title="全屏  F" aria-label="全屏" aria-keyshortcuts="F"><i data-icon="fullscreen"></i></button>
+          <button id="list" title="选片段  C" aria-label="选片段" aria-controls="rail" aria-expanded="false" aria-keyshortcuts="C"><i data-icon="strips"></i><span>选段</span></button>
+        </div>
+      </footer>
+    </section>
+    <div id="shade" hidden></div>
+    <section id="rail" aria-label="选片段">
+      <header>
+        <h2>选片段 <small>23</small></h2>
+        <button id="locate" title="定位当前片段"><i data-icon="locate"></i>正在看</button>
+        <button id="fold" aria-label="收起选段"><i data-icon="close"></i></button>
+      </header>
+      <div id="roll"></div>
+    </section>
+  </main>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="copy">
+    <label for="address">复制这一刻的链接</label><input id="address" readonly type="text">
+    <button class="cta" id="confirm">完成</button>
+  </dialog>
+  <noscript><div id="simple"><p>环岛一日</p><a href="wide.mp4">播放横版</a><a href="tall.mp4">播放竖版</a></div></noscript>
+</body>
+</html>
