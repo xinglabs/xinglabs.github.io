@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>纸上电车 · 夜行线</title>
+  <meta name="description" content="用两张 A4 纸，把 06 号电车带回家。选好车漆和目的地，下载纸模型图纸，跟着立体动画慢慢折。">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/paper/">
+  <meta property="og:title" content="纸上电车 · 夜行线">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="一只橘猫，一辆电车。挑一款配色，用两张 A4 纸把它们带回家。">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/paper/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xinglabs.github.io/nightline/paper/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mark.svg">
+  <link rel="preload" as="font" href="../media/dm.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./title.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./paper.css">
+  <script defer src="./paper.js"></script>
+</head>
+<body>
+<main id="paper">
+  <header>
+    <a id="station" href="../" title="回到夜行线" aria-label="回到夜行线"><svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#db4423"/>
+      </svg><strong>夜行线<small>NIGHTLINE</small></strong></a>
+    <span id="banner">纸上电车</span>
+    <a id="works" href="../workshop/"><i data-icon="back"></i>模型工坊</a>
+  </header>
+  <section id="panel" aria-label="选择你的纸模型">
+    <div id="choice">
+      <div class="intro">
+        <div class="eyebrow"><b>XL 06</b><em></em> PAPER MODEL</div>
+        <h1>纸上电车</h1>
+        <p>用两张 A4 纸，把 06 号电车带回家。</p>
+      </div>
+      <div class="spec"><span>1 <small>∶</small> 75 <small>比例</small></span><em></em><span>212 × 54 × 76 <small>mm</small></span></div>
+      <div class="option" role="group" aria-labelledby="finish">
+        <div class="row"><h2 id="finish">车身涂装</h2><span id="paint">朱砂红</span></div>
+        <div id="colors"></div>
+      </div>
+      <div class="option" id="dest" role="group" aria-labelledby="place">
+        <div class="row"><h2 id="place">终点站</h2><span id="dots" aria-hidden="true"></span></div>
+        <div class="sign">
+          <button id="prev" aria-label="上一站" title="上一站"><i data-icon="prev"></i></button>
+          <button id="board" aria-label="月见湾，切换终点站"><span>月见湾</span></button>
+          <button id="next" aria-label="下一站" title="下一站"><i data-icon="next"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="lesson" hidden>
+      <div class="intro">
+        <div class="eyebrow"><b id="phase">01 / 06</b><em></em> ASSEMBLY</div>
+        <h2 id="now">车身</h2>
+      </div>
+      <div id="parts" role="group" aria-label="演示零件"></div>
+      <div id="step">
+        <strong id="stepTitle"></strong>
+        <p id="stepText"></p>
+      </div>
+      <button id="return" class="button"><i data-icon="back"></i>返回选款</button>
+    </div>
+    <footer>
+      <div id="print">
+        <button id="look" class="button" disabled><i data-icon="eye"></i>预览<span>图纸</span></button>
+        <button id="get" data-save class="button red" disabled><i data-icon="save"></i>下载 PDF</button>
+      </div>
+      <div id="footnote">单面打印前两页 · 第三页为组装说明</div>
+    </footer>
+  </section>
+  <section id="mat" aria-label="立体展示台">
+    <canvas id="view" tabindex="0" aria-label="纸电车，拖动或用方向键旋转，加减键缩放，回车键复位"></canvas>
+    <div id="fallback" hidden><canvas id="flat"></canvas><p id="why"></p></div>
+    <div id="loading" role="status"><i data-icon="train"></i><span>正在铺开图纸</span></div>
+    <div id="top">
+      <aside id="serial"><b></b><span id="number">XL06-01A</span></aside>
+      <button id="leave" class="glass" hidden><i data-icon="back"></i><span>返回选款</span></button>
+      <div class="glass" id="tools">
+        <button id="copy" title="复制同款链接" aria-label="复制同款链接"><i data-icon="duplicate"></i></button>
+        <button id="wide" title="放大工作台" aria-label="放大工作台" aria-pressed="false"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <nav id="lens" class="glass" aria-label="查看模型">
+      <button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><i data-icon="turn"></i></button>
+      <b></b>
+      <button id="grow" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+      <button id="shrink" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+      <button id="home" title="复位" aria-label="复位"><i data-icon="reset"></i></button>
+    </nav>
+    <div id="watch">
+      <span id="hint">拖动旋转 <small>·</small> 滚轮缩放</span>
+      <button class="button" id="demo" disabled><i data-icon="play"></i>看折叠演示</button>
+    </div>
+    <div id="transport" hidden>
+      <span id="floatingStep"></span>
+      <div class="strip">
+        <button id="play" aria-label="播放" title="播放"><i data-icon="play"></i></button>
+        <button id="earlier" aria-label="上一个零件" title="上一个零件"><i data-icon="prev"></i></button>
+        <label class="time">
+          <span id="progress"></span>
+          <input id="timeline" type="range" min="0" max="1000" value="0" step="1" aria-label="折叠进度">
+        </label>
+        <button id="later" aria-label="下一个零件" title="下一个零件"><i data-icon="next"></i></button>
+        <button id="rate" title="变速" aria-label="调整演示速度">1×</button>
+      </div>
+    </div>
+    <div id="notice" role="status"></div>
+  </section>
+</main>
+<dialog id="proof" aria-labelledby="pageTitle">
+  <div class="pole">
+    <div class="paperTitle">
+      <span id="pageIndex">01 / 03</span>
+      <h2 id="pageTitle">车身展开图</h2>
+    </div>
+    <div class="poleActions">
+      <button class="button red" data-save id="saveSheet"><i data-icon="save"></i>下载 PDF</button>
+      <button id="close" class="button" title="关闭" aria-label="关闭预览"><i data-icon="close"></i></button>
+    </div>
+  </div>
+  <div id="viewport">
+    <canvas id="page" tabindex="0" aria-label="车身展开图，双击放大或缩小"></canvas>
+    <aside id="mobileNote" hidden><strong></strong><p>双击放大 · 左右滑动翻页</p></aside>
+  </div>
+  <div class="rack">
+    <div class="rackTools">
+      <button id="before" title="上一页" aria-label="上一页"><i data-icon="prev"></i></button>
+      <div id="pages" role="group" aria-label="图纸页码">
+        <button data-page="0" aria-label="第 1 页，车身" aria-pressed="true">1</button>
+        <button data-page="1" aria-label="第 2 页，配件" aria-pressed="false">2</button>
+        <button data-page="2" aria-label="第 3 页，说明" aria-pressed="false">3</button>
+      </div>
+      <button id="after" title="下一页" aria-label="下一页"><i data-icon="next"></i></button>
+    </div>
+    <p id="printNote">A4 横向 · 实际大小 100% · 单面打印</p>
+    <div class="rackTools" id="size">
+      <button id="smaller" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+      <button id="fit" title="适合窗口" aria-label="适合窗口">100%</button>
+      <button id="bigger" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+    </div>
+  </div>
+</dialog>
+<div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

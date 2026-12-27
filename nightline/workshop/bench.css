@@ -714,3 +714,12 @@ body:has(.zoomed) #bench header{background:linear-gradient(100deg,#f5f1e7f2,#fff
 @media (min-height:501px) and (max-height:660px) and (min-width:971px){
  body:is([data-mode=whole],[data-mode=finished]):not(.alone) #frame{top:9%;left:16%}
 }
+
+#paperKit{display:flex;justify-content:flex-start;gap:9px;border-top:1px solid var(--line,var(--rule));margin-top:20px;min-height:44px;padding-top:13px;font-size:14px;font-weight:590}
+#paperKit small{margin-left:auto;font:620 12px DM,sans-serif;color:var(--muted);letter-spacing:.05em}
+#paperKit i svg{width:17px;height:17px}
+#paperKit i:first-child,#paperKit:hover{color:var(--accent)}
+@media(max-height:500px){
+  #paperKit{font-size:12px;padding-top:3px;margin-top:2px;min-height:33px;gap:6px;grid-column:2}
+  #paperKit small{font-size:11px}
+}
