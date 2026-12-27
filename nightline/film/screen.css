@@ -294,3 +294,41 @@ h1{font-family:Station,"Songti SC",serif;font-size:clamp(57px,min(7.03vw,13.2vh)
  h1{font-size:6.15dvh}
  .show{margin-top:1.9dvh;height:44px}
 }
+
+/* Choose a source without losing the playhead. */
+#head{z-index:3}
+#deck{z-index:2}
+.resolution{pointer-events:auto;position:relative;margin-left:auto}
+#ratio:not([hidden])+.resolution{margin-left:0}
+#rate{font-size:14px;min-height:42px;padding:0 14px 0 18px;background:#080f23ac;border:1px solid #fff3de4a;gap:7px;font-variant-numeric:tabular-nums;font-weight:620;border-radius:28px}
+#rate .ic{width:15px;height:15px}
+#rate[aria-expanded=true] .ic{transform:rotate(180deg)}
+#rates{position:absolute;top:calc(100% + 8px);right:0;width:193px;padding:7px;background:#081022ef;border:1px solid #fff3de42;border-radius:15px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 9px 35px #03071c30;pointer-events:auto}
+#rates button{width:100%;justify-content:space-between;min-height:44px;padding:0 13px;font-size:15px;border-radius:9px;font-weight:590}
+#rates small{opacity:.78;font-weight:450;font-size:13px}
+#rate[aria-expanded=true],#rates [aria-pressed=true]{background:#fff2d81c;color:#ffc891}
+#rates button:focus-visible{outline-offset:-2px}
+#loading{pointer-events:none;min-width:max-content}
+#loading>span{font-size:13px}
+#lighter{min-height:40px;border-radius:30px;padding:0 15px;pointer-events:auto;font-size:13px;background:#fff4df;color:#191d29;font-weight:620;position:relative;z-index:4}
+#screen.broken .resolution{display:none}
+#screen:has(#rates:not([hidden])) #resume,#screen:has(#rates:not([hidden])) #loading{visibility:hidden}
+@media(hover:hover){#rates button:hover,#rate:hover{background:#fff4df20}}
+@media(max-width:572px){
+ #head{gap:10px;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+ #head:has(#ratio:not([hidden])) #at{display:none}
+ #return{padding-inline:12px 14px}
+ #rate{font-size:13px;min-height:41px;padding-inline:12px 9px;gap:3px}
+ #ratio{padding-inline:10px;font-size:13px;gap:5px}
+}
+@media(max-width:360px){
+ #head{gap:6px;padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+ #return{padding-inline:10px;letter-spacing:.02em;gap:4px;font-size:13px}
+ #ratio svg{display:none}
+ #rate{padding-inline:9px}
+}
+@media(max-height:350px){#rates{top:calc(100% + 3px)}#rates button{min-height:38px}#loading{padding:14px 22px;gap:8px}}
+
+#waitingScene{position:absolute;inset:-26px;opacity:0;visibility:hidden;background-position:50% 48%;background-size:cover;filter:blur(12px) brightness(.58);pointer-events:none;transition:opacity .22s ease,visibility .22s}
+#waitingScene.revealed{opacity:1;visibility:visible;transition:none}
+@media(prefers-reduced-motion:reduce){#waitingScene{transition:none}}
