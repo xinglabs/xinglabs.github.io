@@ -698,3 +698,7 @@ body.typing .vignette{background:#03102788}
 
 #sound[aria-busy=true] i,#seatSound[aria-busy=true] i,.fetching #seatCity,.fetching #code{animation:pulse .7s ease-in-out infinite alternate}
 .fetching #seatCity,.fetching #code{color:#ffdfa8}
+#paper .film-link{display:flex;gap:11px;min-height:49px;padding:11px 17px;margin:17px 0 19px;background:#eee4d2;border-radius:11px;color:#a73924;letter-spacing:.05em;font-size:14px}
+#paper .film-link small{margin-left:auto;font-size:12px;letter-spacing:.08em;font-weight:600;font-variant-numeric:tabular-nums}
+#paper .film-link .ic{width:17px;height:17px}
+#paper .film-link:hover{background:#ebddc4}

@@ -23,8 +23,18 @@
   <meta name="apple-mobile-web-app-title" content="夜行线">
   <link rel="preload" href="./media/stations.woff2" as="font" type="font/woff2" crossorigin>
   <script id="early-stock">
-    if(window.DecompressionStream && window.WebGL2RenderingContext)
+    if(window.DecompressionStream && window.WebGL2RenderingContext){
       window.NIGHT_STOCK=fetch('./media/xl06.bin').catch(()=>null)
+      const stops=['bay','rain','snow','dusk']
+      let where=location.hash.slice(1)
+      if(!stops.includes(where)){
+        try{where=stops[JSON.parse(localStorage.getItem('xinglabs:nightline:01:prefs'))?.route]}catch{}
+      }
+      if(!stops.includes(where))where='bay'
+      const sky=new Image()
+      sky.src='./media/'+where+'.webp'
+      window.NIGHT_SKY={file:where+'.webp',sky}
+    }
   </script>
   <link rel="stylesheet" href="./ride.css">
   <script defer fetchpriority="high" src="./ride.js"></script>

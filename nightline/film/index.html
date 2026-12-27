@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090e1c">
+  <meta name="description" content="52 秒，沿海坐四站。阿橘开着夜行线，带你穿过月夜、霓虹、初雪和晚霞。">
+  <meta property="og:title" content="夜行线短片 · 沿途四站">
+  <meta property="og:type" content="video.other">
+  <meta property="og:description" content="没想好去哪儿，就先上车吧。">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/film/poster.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xinglabs.github.io/nightline/film/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/film/">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./screen.css">
+  <script defer src="./screen.js"></script>
+  <title>沿途四站 · 夜行线放映室</title>
+</head>
+<body>
+  <main id="room" data-scene="cover">
+    <div class="billboard" id="poster">
+      <picture aria-hidden="true"><source media="(max-aspect-ratio: 62/100)" srcset="./cover-tall.webp"><source media="(max-aspect-ratio: 9/10)" srcset="./cover-portrait.webp"><source media="(max-aspect-ratio: 135/100)" srcset="./cover-square.webp"><img src="./cover-wide.webp" alt="" fetchpriority="high"></picture>
+      <div class="scrim"></div>
+      <header>
+        <a href="../" class="brand" aria-label="进入夜行线"><svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg><span>夜行线<small>NIGHTLINE</small></span></a>
+        <div class="tools">
+          <button id="share" title="复制短片链接" aria-label="复制短片链接"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v9c0 1 .7 2 2 2h10c1.3 0 2-1 2-2v-9M12 15V2m-5 5 5-5 5 5"/></svg></button>
+          <a class="boarding" href="../"><i data-i="ticket"></i>去乘车<i data-i="link"></i></a>
+        </div>
+      </header>
+      <section class="opening" aria-label="影片简介">
+        <div class="caption"><b>短 片</b><span></span>NIGHTLINE  FILM</div>
+        <h1 id="title">沿途四站</h1>
+        <p id="tagline">没想好去哪儿，就先上车吧。</p>
+        <a class="show" id="watch" href="./nightline.mp4"><i data-i="play"></i><strong>播放短片</strong><span>00:52</span></a>
+      </section>
+      <nav class="chapters" aria-label="按车站选择播放起点">
+        <div class="heading"><span>选段播放</span><b></b><small>01 — 04</small></div>
+        <div id="stops">
+          <a class="stop" href="./nightline.mp4#t=0" data-time="0" data-route="bay">
+            <div><img src="./bay.webp" alt=""><i data-i="play"></i></div>
+            <span>月见湾<small>00:00</small></span></a>
+          <a class="stop" href="./nightline.mp4#t=18.1" data-time="18.1" data-route="rain">
+            <div><img src="./rain.webp" alt=""><i data-i="play"></i></div>
+            <span>雨灯市<small>00:18</small></span></a>
+          <a class="stop" href="./nightline.mp4#t=25.5" data-time="25.5" data-route="snow">
+            <div><img src="./snow.webp" alt=""><i data-i="play"></i></div>
+            <span>初雪岭<small>00:25</small></span></a>
+          <a class="stop" href="./nightline.mp4#t=37.1" data-time="37.1" data-route="dusk">
+            <div><img src="./dusk.webp" alt=""><i data-i="play"></i></div>
+            <span>晚霞浦<small>00:37</small></span></a>
+        </div>
+      </nav>
+    </div>
+    <section id="screen" aria-label="沿途四站播放器" tabindex="-1" hidden>
+      <video id="movie" playsinline preload="none" aria-label="沿途四站，52 秒器乐短片" aria-describedby="synopsis"></video>
+      <p id="synopsis" class="sr">橘猫阿橘向乘客招手。月见湾的海面映着灯塔，沿岸的桥亮起霓虹。车窗外落起了雪，热茶冒着白气。风机在晚霞里转动，红色电车开出了画面。</p>
+      <div id="tapPad" aria-hidden="true"></div>
+      <div id="head" class="chrome">
+        <button id="return" aria-label="返回短片封面"><i data-i="back"></i>沿途四站</button>
+        <span id="at">月见湾</span>
+        <button id="ratio" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8H1V5m19 11h3v3M1.4 8A11 11 0 0 1 20 4m2.6 12A11 11 0 0 1 4 20"/><rect x="6" y="8" width="12" height="8" rx="2"/></svg><span>换横版</span></button>
+      </div>
+      <button id="resume" aria-label="继续播放" hidden><i data-i="play"></i></button>
+      <div id="loading" role="status" hidden><b></b><span>正在载入短片</span></div>
+      <section class="chrome" id="deck" aria-label="播放控制">
+        <div id="bar">
+          <div class="rail"><i></i><b></b></div>
+          <div class="splices" aria-hidden="true"></div>
+          <input id="seek" type="range" aria-label="播放进度" min="0" max="52" step="0.05" value="0">
+          <div id="peek" hidden aria-hidden="true"><div></div><output for="seek"></output></div>
+        </div>
+        <div id="controls">
+          <button id="toggle" aria-label="暂停"><i data-i="pause"></i></button>
+          <div class="soundControl">
+            <button id="mute" aria-label="静音"><i data-i="speaker"></i></button>
+            <input id="volume" type="range" aria-label="音量" min="0" max="1" step="0.01" value="1">
+          </div>
+          <time><b id="elapsed">00:00</b> <span>/</span> 00:52</time>
+          <div class="grow"></div>
+          <button id="parts" aria-controls="chapters" aria-expanded="false"><i data-i="route"></i>选段</button>
+          <button id="full" aria-label="全屏"><i data-i="fullscreen"></i></button>
+        </div>
+        <div id="chapters" hidden></div>
+      </section>
+      <div id="failure" hidden>
+        <h2>短片暂时没能载入</h2><p>请检查网络连接，或稍后重试。</p>
+        <div><button id="retry">重新播放</button><a href="../">先去乘车</a></div>
+      </div>
+      <p id="hint" role="status" hidden></p>
+    </section>
+    <div id="message" role="status" hidden><span></span><input type="text" readonly aria-label="短片链接" hidden></div>
+  </main>
+</body>
+</html>

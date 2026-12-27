@@ -2,7 +2,7 @@
 // Travel plans never pass through this worker. Every cached URL is a build asset.
 const here=self.registration.scope
 const prefix='nightline-assets@'+here+'@'
-const bundle=prefix+'7332ab7f7ec3deb080'
+const bundle=prefix+'0a8056459c4c458792'
 const list=["mark.svg","index.html","ride.css","app.webmanifest","touch-192.png","touch-512.png","ride.js","media/bay-cover.webp","media/bay-m.webp","media/bay.webp","media/bell.mp3","media/city.mp3","media/dm.woff2","media/dusk-cover.webp","media/dusk-m.webp","media/dusk.webp","media/hill.mp3","media/rail.mp3","media/rain-cover.webp","media/rain-m.webp","media/rain.webp","media/sea.mp3","media/snow-cover.webp","media/snow-m.webp","media/snow.webp","media/stations.woff2","media/sun.mp3","media/window.bin","media/xl06.bin"].map(filename=>new URL(filename,here).href)
 const allowed=new Set(list)
 const index=new URL('index.html',here).href

@@ -75,3 +75,19 @@ body:not(.motion-off) .night-stage:has(.enter-link:hover,.night-scene:hover) .ni
  .motion-toggle{gap:7px}
  .night-caption{font-size:7px}
 }
+.night-copy .night-links{display:flex;flex-wrap:wrap;gap:10px clamp(21px,2.4vw,36px);align-items:center;margin-top:28px}
+.night-copy .night-links .enter-link{margin:0}
+.night-film{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#f3e6df;letter-spacing:.12em;transition:color .3s}
+.night-film svg{transition:transform .31s}
+.night-film span{color:#c2b8bc;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.07em;margin-left:2px}
+.night-film:is(:hover,:focus-visible){color:#ff8064}
+.night-film:is(:hover,:focus-visible) svg{transform:scale(1.12)}
+@media(max-width:710px){
+ .night-copy .night-links{margin-top:17px;gap:6px 23px}
+ .night-film{font-size:11px;gap:8px}
+ .night-film span{font-size:10px}
+ .night-film svg{width:21px;height:21px}
+ .night-copy{padding-bottom:53px}
+ .night-caption{bottom:17px}
+}
+@media(max-width:370px){.night-copy .night-links{column-gap:16px}.night-copy .night-links .enter-link{gap:12px}}
