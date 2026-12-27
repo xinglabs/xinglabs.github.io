@@ -107,3 +107,12 @@ body:not(.motion-off) .night-stage:has(.enter-link:hover,.night-scene:hover) .ni
  .night-copy .night-links .night-film{gap:4px}
  .night-film svg{width:18px;height:18px}
 }
+@media(max-width:1000px) and (min-width:711px),(max-width:485px){
+ .night-copy .night-links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(27px,9vw,46px);row-gap:3px;width:fit-content}
+ .night-copy .night-links .night-film{gap:9px}
+ .night-copy .night-film:not(.night-works) span{display:inline-block;margin-left:0}
+}
+@media(max-width:485px){
+ .night-copy .night-links .enter-link{font-size:12px;gap:17px}
+ .night-copy .night-film{font-size:12px;letter-spacing:.09em}
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#104c63">
+  <title>环岛线 · 夜行线</title>
+  <meta name="description" content="一辆小电车，四个海边车站。跟着猫司机阿橘环岛兜风，或亲手拉起电车的驾驶杆，把 06 号车停在站牌前。">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/island/">
+  <meta property="og:title" content="环岛线 · 夜行线">
+  <meta property="og:description" content="让阿橘带你绕岛一周，或接手 06 号电车，挑战四次精准停靠。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xinglabs.github.io/nightline/island/">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/island/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mark.svg">
+  <link rel="preload" href="../media/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./heading.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./island.css">
+  <script defer src="./island.js"></script>
+</head>
+<body data-state="loading" data-mode="tour" data-view="0" data-light="0">
+<main id="game">
+  <div id="scene">
+    <canvas id="world" tabindex="0" aria-label="环岛线三维小岛。拖动旋转，滚轮缩放，按 1 至 3 切换视角。按 H 查看操作指南。"></canvas>
+    <canvas id="transition" aria-hidden="true"></canvas>
+    <div id="veil"></div>
+    <div id="hover" hidden></div>
+    <button id="express" hidden aria-label="跟随 06 号电车" title="跟随 06 号电车"><i data-icon="train"></i></button>
+    <div id="pins" aria-label="小岛景点"></div>
+  </div>
+
+  <header id="bar">
+    <a class="brand" href="../" id="stationHome" aria-label="回到夜行线" title="回到夜行线">
+      <svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg>
+      <div><h1>环岛线</h1><span>NIGHTLINE</span></div>
+    </a>
+    <nav id="views" class="glass" aria-label="镜头">
+      <b class="cursor" aria-hidden="true"></b>
+      <button data-view="0" aria-pressed="true" title="全岛  1"><i data-icon="world"></i><span>全岛</span></button>
+      <button data-view="1" aria-pressed="false" title="跟车  2"><i data-icon="chase"></i><span>跟车</span></button>
+      <button data-view="2" aria-pressed="false" title="驾驶位  3"><i data-icon="cab"></i><span>驾驶位</span></button>
+    </nav>
+    <div id="actions">
+      <button id="weather" class="glass lighting" title="切换光线" aria-label="切换光线，当前晴昼"><i data-icon="sun"></i><span>晴昼</span></button>
+      <button id="audio" class="glass" aria-label="打开声音" title="打开声音  M" aria-pressed="false"><i data-icon="quiet"></i></button>
+      <button id="photo" class="glass" aria-label="拍照" title="拍照  K"><i data-icon="camera"></i></button>
+      <button id="more" class="glass" aria-label="更多选项" aria-haspopup="dialog" title="更多选项"><i data-icon="more"></i></button>
+    </div>
+  </header>
+
+  <nav id="ports" class="glass" aria-label="漫游镜头" hidden></nav>
+  <div id="locator" hidden><button class="glass" id="leaveSpot"><i data-icon="back"></i><span></span><b></b><small>回全岛</small></button><button id="stationVisit" hidden></button></div>
+  <nav id="tools" aria-label="地图工具">
+    <button class="glass compass" id="places" title="环岛地图" aria-label="环岛地图" aria-pressed="false">
+      <i data-icon="map"></i>
+    </button>
+    <div class="glass railtools">
+      <button id="plus" aria-label="拉近" title="拉近  +"><i data-icon="plus"></i></button>
+      <button id="minus" aria-label="拉远" title="拉远  −"><i data-icon="minus"></i></button>
+      <button id="reset" aria-label="恢复镜头" title="恢复镜头  0"><i data-icon="home"></i></button>
+    </div>
+    <button id="expand" class="glass" aria-label="全屏" title="全屏  F"><i data-icon="fullscreen"></i></button>
+  </nav>
+  <div id="notice" hidden role="status"></div>
+  <div id="instruction" aria-hidden="true"><span></span></div>
+
+  <footer id="console">
+    <section id="nameboard" aria-label="行驶状态">
+      <div class="eyebrow"><span id="stationCode">02</span><span id="approach">下一站</span><span class="rule"></span><span id="metres"></span></div>
+      <h2 id="destination">雨灯市</h2>
+    </section>
+
+    <div id="line" aria-label="车站一览">
+      <div id="linePath" aria-hidden="true"><div id="lineTrack"></div><div id="indicator"><i data-icon="train"></i></div></div>
+      <div id="stops"></div>
+      <nav id="journeys" aria-label="切换漫游镜头" hidden></nav>
+    </div>
+    <div id="passengerControls">
+      <button id="pause" class="glass" aria-label="暂停" title="暂停  空格"><i data-icon="pause"></i></button>
+      <button id="start" class="primary"><i data-icon="wheel"></i>接手驾驶<i data-icon="arrow"></i></button>
+    </div>
+    <div id="meter">
+      <div id="speed"><b>0</b><span>km/h</span></div>
+      <div id="advice">
+        <div id="hint"><b id="signText">按住加速出发</b><span id="offset"></span></div>
+        <div id="progress"><div id="progressBar"></div><div id="safeBand"></div><div id="needle"></div></div>
+      </div>
+    </div>
+    <div id="pedals" role="group" aria-label="按住驾驶，松开滑行">
+      <button data-key="-1" class="pedal" id="stop" aria-label="按住刹车" aria-keyshortcuts="ArrowDown S"><i data-icon="brake"></i><b>刹车</b><kbd>↓</kbd></button>
+      <button data-key="1" class="pedal" id="power" aria-label="按住加速" aria-keyshortcuts="ArrowUp W"><i data-icon="power"></i><b>加速</b><kbd>↑</kbd></button>
+    </div>
+    <div id="driverTools">
+      <button class="glass" id="give" title="交给阿橘驾驶"><i data-icon="cat"></i><span>交给阿橘</span></button>
+      <button class="glass" id="pull" aria-label="鸣铃" title="鸣铃  B"><i data-icon="ring"></i></button>
+      <button class="glass" id="halt" aria-label="暂停" title="暂停  空格"><i data-icon="pause"></i></button>
+      <div id="lap"></div>
+    </div>
+  </footer>
+  <aside id="award" aria-live="polite" hidden><i data-icon="ok"></i><div><b id="awardLabel"></b><span id="badgeDetail"></span></div><strong id="points"></strong></aside>
+
+  <section id="loading" aria-live="polite">
+    <div class="loaderMark"><svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg></div>
+    <h2>环岛线</h2>
+    <div class="boot"><div></div></div>
+    <p>06 号电车正驶向月见湾</p>
+  </section>
+  <section id="failed" hidden>
+    <img alt="环岛线的电车与港湾">
+    <div><h2>环岛线</h2><p id="problem">三维场景没有载入，请检查浏览器是否支持 WebGL 2。</p>
+    <a href="../">回夜行线</a><button id="reload" class="primary">再试一次</button></div>
+  </section>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div id="sheetBody">
+      <div id="sheetHead">
+        <span id="eyebrow">NIGHTLINE</span>
+        <button class="iconClose" id="dismiss" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <div id="sheetContents"></div>
+    </div>
+  </dialog>
+  <div class="sr" role="status" id="live"></div>
+</main>
+<noscript>请打开 JavaScript 来乘坐环岛线。<a href="../">回到夜行线</a></noscript>
+</body></html>

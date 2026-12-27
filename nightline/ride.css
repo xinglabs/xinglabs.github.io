@@ -718,3 +718,60 @@ body.typing .vignette{background:#03102788}
  #palette{width:100%;margin:3px 0}
  #palette .coat{width:clamp(33px,11vw,45px);height:clamp(33px,11vw,45px)}
 }
+
+#explore i{color:#ffca87;font-size:20px}
+#sheet[data-kind=explore]{width:min(686px,calc(100vw - 32px))}
+#sheet[data-kind=explore] .inner{padding:22px 26px 28px}
+#sheet[data-kind=explore] .sheet-heading{margin:0 1px 18px}
+#sheet[data-kind=explore] #sheet-title{font:800 25px/1.44 var(--display);letter-spacing:.08em}
+.tripGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#paper .tripLink{
+  margin:0;padding:0;display:flex;align-items:stretch;justify-content:start;gap:0;
+  flex-direction:column;color:var(--ink);border-radius:15px;line-height:1.4;
+  background:#f1eadc;box-shadow:0 1px 2px #3f362410;
+  transition:box-shadow .27s,transform .27s,background .23s
+}
+.tripLink div{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:15px 15px 0 0;aspect-ratio:346/193;background:#e0dbce}
+.tripLink b{position:absolute;inset:-.2px;display:block;background-image:var(--contact);background-size:200% 200%;background-position:0 0;transition:transform .54s cubic-bezier(.2,.68,.2,1)}
+#theFilm.tripLink b{background-position:100% 0}
+#theWorks.tripLink b{background-position:0 100%}
+#thePaper.tripLink b{background-position:100% 100%}
+.tripLink span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:17px;font-weight:720;letter-spacing:.065em;margin:13px 17px 3px}
+.tripLink span i{font-size:18px;color:#b74425}
+.tripLink small{font-size:13px;letter-spacing:.014em;color:#53524e;font-weight:480;margin:0 17px 16px}
+@media(hover:hover) and (pointer:fine){
+  #paper .tripLink:hover{background:#ece1cf;transform:translateY(-2px);box-shadow:0 5px 16px #3d261a17}
+  .tripLink:hover b{transform:scale(1.045)}
+}
+#paper .tripLink:active{transform:scale(.978)}
+@media(max-width:559px){
+ #sheet[data-kind=explore]{width:min(428px,calc(100vw - 26px))}
+ #sheet[data-kind=explore] .inner{padding:19px 18px 21px}
+ #sheet[data-kind=explore] .sheet-heading{margin-bottom:15px}
+ #sheet[data-kind=explore] #sheet-title{font-size:22px}
+ .tripGrid{grid-template-columns:1fr;gap:11px}
+ #paper .tripLink{display:grid;grid-template-columns:38% 1fr;grid-template-rows:1fr 1fr;align-items:center;min-height:83px;border-radius:12px}
+ .tripLink div{grid-row:1/3;align-self:stretch;aspect-ratio:auto;border-radius:12px 0 0 12px}
+ .tripLink b{inset:0 auto 0 50%;width:auto;aspect-ratio:346/193;transform:translateX(-50%);min-width:100%;height:auto}
+ .tripLink:hover b{transform:translateX(-50%) scale(1.045)}
+ .tripLink span{align-self:end;margin:0 12px 2px;font-size:15px}
+ .tripLink span i{font-size:16px}
+ .tripLink small{align-self:start;margin:1px 9px 7px 12px;font-size:12px;letter-spacing:0}
+}
+@media(max-width:382px){
+ #sheet[data-kind=explore] .inner{padding:18px 14px 20px}
+ #paper .tripLink{grid-template-columns:35% 1fr;min-height:73px}
+ .tripLink span{font-size:14px;margin-inline:10px}
+ .tripLink small{font-size:11px;margin-left:10px}
+ .tripLink span i{font-size:14px}
+}
+@media(max-height:535px) and (min-width:560px){
+ #sheet[data-kind=explore]{width:min(814px,calc(100vw - 30px));max-height:calc(100dvh - 24px)}
+ #sheet[data-kind=explore] .inner{padding:12px 16px 19px}
+ #sheet[data-kind=explore] .sheet-heading{margin-bottom:11px}
+ #sheet[data-kind=explore] #sheet-title{font-size:20px}
+ .tripGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .tripLink span{font-size:14px;margin:11px 9px 3px}
+ .tripLink span i{font-size:14px}
+ .tripLink small{margin:1px 9px 11px;font-size:11px;letter-spacing:0;line-height:1.64}
+}
