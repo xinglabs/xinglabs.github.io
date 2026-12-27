@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F3F0E7">
+  <title>06 号电车 · 夜行线模型工坊</title>
+  <meta name="description" content="给夜行线的 06 号电车挑一款涂装，转着看，拆开看，亲手装好，再和猫司机阿橘一起试车。">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/workshop/">
+  <meta property="og:title" content="夜行线模型工坊 · 06 号电车">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="挑个颜色。装好七组零件。和阿橘去试车。">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/workshop/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xinglabs.github.io/nightline/workshop/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../mark.svg">
+  <link rel="preload" as="font" href="../media/dm.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./bench.css">
+  <script defer src="./works.js"></script>
+</head>
+<body data-mode="whole">
+<main id="bench">
+  <div id="light" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <canvas id="product" aria-label="06 号电车模型，拖动或用方向键旋转，加减键缩放，回车键复位" tabindex="0"></canvas>
+  <div id="still" hidden><img alt="夜行线 06 号电车模型展示"></div>
+  <header>
+    <a class="home" href="../" aria-label="夜行线，回到车站" title="回到夜行线"><svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#db4423"/>
+      </svg><strong>夜行线<small>NIGHTLINE</small></strong></a>
+    <div class="place"><span>模型工坊</span><small>MODEL WORKS</small></div>
+    <div class="stretch"></div>
+    <nav class="actions" aria-label="作品操作">
+      <button class="btn only" id="effect" aria-label="打开音效" title="打开音效" aria-pressed="false"><i data-icon="mute"></i></button>
+      <button class="btn" id="shelf" aria-label="收藏架"><i data-icon="cabinet"></i><span>收藏架</span><small id="number" hidden></small></button>
+      <button class="btn" id="export" aria-label="导出模型照"><i data-icon="export"></i><span>导出</span></button>
+    </nav>
+  </header>
+  <section id="stage" aria-label="桌面模型">
+    <div id="frame" aria-hidden="true"></div>
+    <div id="identity">
+      <div class="eyebrow"><b>XL 06</b><span></span> ELECTRIC RAILCAR</div>
+      <h1>06 号电车</h1>
+      <p><span>1:45</span> 比例 <i></i> <span>2,413</span> 个部件</p>
+    </div>
+    <div class="compare" id="switch" role="group" aria-label="模型展示模式">
+      <button id="whole" aria-pressed="true"><i data-icon="box"></i>整车</button>
+      <button id="apart" aria-pressed="false"><i data-icon="layers"></i>拆解</button>
+    </div>
+    <aside id="explore" hidden>
+      <div class="eyebrow"><b>XL 06</b><span></span> PARTS</div>
+      <h2>结构分解</h2>
+      <div id="map" role="group" aria-label="查看一组零件"></div>
+    </aside>
+    <aside id="guide" hidden>
+      <div class="eyebrow"><b id="sequence">01 / 07</b><span></span> ASSEMBLY</div>
+      <h2 id="partName"></h2>
+      <p id="partTip"></p>
+    </aside>
+    <div id="annotations" hidden aria-hidden="true"></div>
+    <div id="floaters" hidden aria-hidden="true"></div>
+    <div class="dockHint" id="hint"><i data-icon="rotate"></i><span>拖动旋转 · 滚轮缩放</span></div>
+    <div id="dragHelp" hidden aria-hidden="true"><i data-icon="down"></i><span>向下拖动</span></div>
+    <button class="btn" id="back" hidden><i data-icon="back"></i>返回整车</button>
+    <div class="lens" aria-label="模型操作">
+      <button id="driver" aria-label="看阿橘" title="看阿橘"><i data-icon="cat"></i></button>
+      <button id="orbit" aria-label="自动旋转" title="自动旋转" aria-pressed="false"><i data-icon="turn"></i></button>
+      <button id="lamp" aria-label="车灯" title="切换车灯" aria-pressed="true"><i data-icon="lamp"></i></button>
+      <b></b>
+      <button id="magnifyOut" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+      <button id="magnifyIn" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+      <button id="reset" aria-label="复位" title="复位"><i data-icon="reset"></i></button>
+      <button id="isolate" aria-label="隐藏操作界面" title="隐藏界面"><i data-icon="expand"></i></button>
+    </div>
+    <button id="leave" class="btn only" aria-label="返回工坊" title="返回工坊" hidden><i data-icon="shrink"></i></button>
+    <div id="wait" role="status"><div class="loading"><i data-icon="train"></i></div>正在打开模型盒</div>
+    <div id="problem" hidden>
+      <h2>模型暂时没能打开</h2>
+      <p>确认浏览器支持 WebGL 2，或重新载入。</p>
+      <div><button class="btn" id="reload">再试一次</button><a class="btn strong" href="../">去乘车</a></div>
+    </div>
+  </section>
+  <div id="desktop">
+    <section id="design" class="tray" aria-label="定制这辆车">
+      <div class="paint">
+        <h2>车身涂装 <span id="colorName">朱砂红</span></h2>
+        <div id="swatches" role="group" aria-label="选择车身涂装"></div>
+      </div>
+      <div class="station">
+        <h2>终点站牌</h2>
+        <div class="target">
+          <button id="prev" aria-label="上一站"><i data-icon="prev"></i></button>
+          <button id="sign" aria-label="切换终点站"><span>月见湾</span></button>
+          <button id="next" aria-label="下一站"><i data-icon="next"></i></button>
+        </div>
+      </div>
+      <button type="button" id="collect" class="btn icon-wide" aria-label="加入收藏架" title="加入收藏架"><i data-icon="bookmark"></i></button>
+      <button type="button" id="build" class="btn strong"><i data-icon="wrench"></i><span>亲手组装</span><i data-icon="arrow"></i></button>
+    </section>
+    <section id="diagram" class="tray" hidden>
+      <div class="describe"><strong id="dTitle"></strong><p id="dText"></p></div>
+      <div id="partsRange"><label for="lift">拆解程度</label><input type="range" id="lift" min="0" max="100" value="100" aria-label="拆解程度"><output for="lift" id="percent">100%</output></div>
+      <button id="overview" class="btn" hidden><i data-icon="layers"></i>全部零件</button>
+      <button id="mount" class="btn strong"><i data-icon="wrench"></i>亲手组装<i data-icon="arrow"></i></button>
+    </section>
+    <section id="install" class="tray" hidden>
+      <button id="undo" class="btn" title="退回上一步"><i data-icon="undo"></i><span>上一步</span></button>
+      <div class="steps"><span id="procedure"></span><div id="checks"></div></div>
+      <button id="drop" class="btn strong"><i data-icon="drop"></i><span>装上这组</span></button>
+    </section>
+    <section id="finish" class="tray" hidden>
+      <div class="describe"><strong id="outTitle">组装完成</strong><p id="outText"></p></div>
+      <button id="again" class="btn"><i data-icon="back"></i>回到工坊</button>
+      <button id="certificate" class="btn"><i data-icon="export"></i>出厂照</button>
+      <button id="ride" class="btn strong"><i data-icon="train"></i>去试车<i data-icon="arrow"></i></button>
+    </section>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="announce" class="sr" aria-live="polite"></div>
+  <noscript>打开 JavaScript 来组装电车。<a href="../">返回夜行线</a></noscript>
+</main>
+<dialog id="sheet" aria-labelledby="caption">
+  <div class="bar"><h2 id="caption"></h2><button id="close" aria-label="关闭" title="关闭"><i data-icon="close"></i></button></div>
+  <div id="paper"></div>
+</dialog>
+</body>
+</html>

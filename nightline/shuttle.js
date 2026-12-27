@@ -2,10 +2,11 @@
 // Travel plans never pass through this worker. Every cached URL is a build asset.
 const here=self.registration.scope
 const prefix='nightline-assets@'+here+'@'
-const bundle=prefix+'afb050406172a41512'
-const list=["mark.svg","index.html","ride.css","app.webmanifest","touch-192.png","touch-512.png","ride.js","media/bay-cover.webp","media/bay-m.webp","media/bay.webp","media/bell.mp3","media/city.mp3","media/dm.woff2","media/dusk-cover.webp","media/dusk-m.webp","media/dusk.webp","media/hill.mp3","media/rail.mp3","media/rain-cover.webp","media/rain-m.webp","media/rain.webp","media/sea.mp3","media/snow-cover.webp","media/snow-m.webp","media/snow.webp","media/stations.woff2","media/sun.mp3","media/window.bin","media/xl06.bin"].map(filename=>new URL(filename,here).href)
+const bundle=prefix+'6152e48bfb866335a3'
+const list=["mark.svg","index.html","ride.css","app.webmanifest","touch-192.png","touch-512.png","ride.js","media/bay-cover.webp","media/bay-m.webp","media/bay.webp","media/bell.mp3","media/city.mp3","media/dm.woff2","media/dusk-cover.webp","media/dusk-m.webp","media/dusk.webp","media/hill.mp3","media/rail.mp3","media/rain-cover.webp","media/rain-m.webp","media/rain.webp","media/sea.mp3","media/snow-cover.webp","media/snow-m.webp","media/snow.webp","media/stations.woff2","media/sun.mp3","media/window.bin","media/xl06.bin","workshop/bench.css","workshop/index.html","workshop/paint-0.webp","workshop/paint-1.webp","workshop/paint-2.webp","workshop/paint-3.webp","workshop/paint-4.webp","workshop/paint-5.webp","workshop/stand.bin","workshop/still.webp","workshop/type.woff2","workshop/works.js"].map(filename=>new URL(filename,here).href)
 const allowed=new Set(list)
 const index=new URL('index.html',here).href
+const shop=new URL('workshop/',here).href
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     try{
@@ -27,7 +28,9 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   const req=event.request
   if(req.method!=='GET'||req.headers.has('Range'))return
-  const key=req.url===here?index:req.url
+  // A hash fragment selects a station and a paint. It does not change the file.
+  const address=req.url.split('#')[0]
+  const key=address===here?index:address===shop?shop+'index.html':address
   if(!allowed.has(key))return
   event.respondWith((async()=>{
     try{

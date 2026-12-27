@@ -702,3 +702,19 @@ body.typing .vignette{background:#03102788}
 #paper .film-link small{margin-left:auto;font-size:12px;letter-spacing:.08em;font-weight:600;font-variant-numeric:tabular-nums}
 #paper .film-link .ic{width:17px;height:17px}
 #paper .film-link:hover{background:#ebddc4}
+#paper .film-link+.film-link{margin-top:-11px}
+.wardrobe{flex-wrap:wrap;gap:6px 8px}
+.wardrobe small{letter-spacing:.04em}
+#palette{display:flex;align-items:center;gap:2px;justify-content:space-between}
+#palette .coat{position:relative;width:37px;height:37px;border:1.5px solid transparent;border-radius:50%;color:#fff}
+#palette .coat:before{position:absolute;inset:3px;border-radius:inherit;background:linear-gradient(163deg,#ffffff2b,transparent 48%,#2a10092b),var(--coat);content:"";box-shadow:inset 0 -1px 3px #230c0026,inset 0 1px 1px #ffffff5c}
+#palette .coat svg{width:15px;height:15px;z-index:1;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 2px #170f064f)}
+#palette .coat[aria-pressed=true]{border-color:#243035}
+#palette .coat[aria-pressed=true] svg{opacity:1}
+#palette .coat:hover:before{filter:brightness(1.09)}
+@media(max-width:475px){
+ .wardrobe{padding-top:15px}
+ .wardrobe span{width:100%}
+ #palette{width:100%;margin:3px 0}
+ #palette .coat{width:clamp(33px,11vw,45px);height:clamp(33px,11vw,45px)}
+}
