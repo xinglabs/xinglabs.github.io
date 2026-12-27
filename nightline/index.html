@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07142e">
+  <meta name="description" content="搭上橘猫驾驶的夜行线。在月见湾、雨灯市、初雪岭和晚霞浦之间，给自己留一段专注或放空的时间。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="夜行线 Nightline · XINGLABS">
+  <meta property="og:description" content="选个目的地，抽一件想做的小事。倒计时结束，收一张盖了戳的纪念车票。">
+  <meta property="og:image" content="https://xinglabs.github.io/nightline/media/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="一只戴着司机帽的橘猫，驾驶着红色电车在月下的海上行驶">
+  <meta property="og:url" content="https://xinglabs.github.io/nightline/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xinglabs.github.io/nightline/">
+  <title>夜行线 Nightline · XINGLABS</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="apple-touch-icon" href="./touch-192.png">
+  <meta name="apple-mobile-web-app-title" content="夜行线">
+  <link rel="preload" href="./media/stations.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./ride.css">
+  <script defer src="./ride.js"></script>
+</head>
+<body data-state="ready">
+<main id="platform">
+  <div id="back" aria-hidden="true"></div>
+  <canvas id="rail" aria-label="月见湾的红色电车，按方向键调整视角，加减键缩放，回车复位" tabindex="0"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="top hud">
+    <button type="button" class="brand" id="about" aria-label="关于夜行线">
+      <svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg>
+      <h1>夜行线 <span>NIGHTLINE</span></h1>
+    </button>
+    <div class="tools">
+      <button id="sound" class="tool" type="button" aria-label="打开声音" aria-pressed="false"><i data-i="quiet"></i><span id="soundTitle">声音</span></button>
+      <button id="album" class="tool" type="button" aria-label="票夹"><i data-i="ticket"></i><span>票夹</span><b id="collected" hidden></b></button>
+      <button id="prefs" class="tool square" type="button" aria-label="设置" title="设置"><i data-i="settings"></i></button>
+    </div>
+  </header>
+  <section class="destination hud" aria-label="选择目的地">
+    <div class="heading">
+      <div class="route-label"><span id="code">NL 01</span><b></b><span id="english">Moonrise Bay</span></div>
+      <h2 id="city" aria-live="polite" aria-atomic="true">月见湾</h2>
+      <p id="mood">等月亮落进海里。</p>
+    </div>
+    <nav class="switches" aria-label="切换线路">
+      <button id="prev" type="button" aria-label="上一站" class="circle"><i data-i="prev"></i></button>
+      <div id="dots"></div>
+      <button id="next" type="button" aria-label="下一站" class="circle"><i data-i="next"></i></button>
+    </nav>
+  </section>
+  <aside class="meter hud" hidden>
+    <div class="route-label"><span id="mode">行驶中</span><b></b><span id="bound"></span></div>
+    <time id="count">05:00</time>
+    <p id="intent"></p>
+  </aside>
+  <div id="darkroom" aria-hidden="true"></div>
+  <div class="desk hud">
+    <div class="action-row">
+      <span class="hint"><i data-i="look"></i><span id="hintText">拖动旋转 · 滚轮缩放</span></span>
+      <time id="detailCount"></time>
+      <button type="button" id="homePose" hidden><i data-i="back"></i>默认视角</button>
+      <span class="spacer"></span>
+      <div class="angles" role="group" aria-label="切换视角与拍照">
+      <button type="button" id="seat" aria-label="坐到窗边" disabled><i data-i="window"></i><span>靠窗</span></button>
+      <button type="button" id="mio" aria-label="看猫司机" disabled aria-pressed="false"><i data-i="cat"></i><span>猫司机</span></button>
+      <button type="button" id="snap" aria-label="拍照"><i data-i="camera"></i><span>拍照</span></button>
+      <button type="button" id="cinema" title="沉浸模式" aria-label="沉浸模式"><i data-i="fullscreen"></i><span>沉浸</span></button>
+      </div>
+    </div>
+    <form id="boarding" class="pass" autocomplete="off">
+      <div class="ticket-core">
+        <div class="task-cell">
+          <div class="task-text">
+            <div class="task-label"><label for="goal" class="caption"><i data-i="plan"></i>此行计划 <small>选填</small></label><button type="button" id="undoIdea" aria-label="恢复我写的计划" hidden>还原</button></div>
+            <textarea id="goal" name="plan" maxlength="46" rows="1" placeholder="这一程，想做点什么？" spellcheck="false" autocomplete="off" enterkeyhint="done"></textarea>
+          </div>
+          <button type="button" id="finishEdit" aria-label="写好了"><i data-i="ok"></i><span>完成</span></button>
+          <button id="shuffle" type="button" aria-label="替我想想，随机抽一件小事"><i data-i="die"></i><span>替我想想</span></button>
+        </div>
+        <button type="button" id="duration" class="time-cell" aria-haspopup="dialog">
+          <span class="caption"><i data-i="timer"></i>行程时长</span>
+          <span class="duration-text"><b id="minutes">5</b> 分钟 <i data-i="down"></i></span>
+        </button>
+      </div>
+      <button type="submit" class="go" id="depart"><span>出发</span><i data-i="arrow"></i></button>
+    </form>
+    <div id="riding" hidden>
+      <div class="progress">
+        <span id="startAt"></span><div class="track" aria-hidden="true"><b id="filled"><i data-i="train"></i></b></div><span id="endAt"></span>
+      </div>
+      <div class="run-row">
+        <p class="interval"><span id="startName">出发</span><i data-i="arrow"></i><span id="arriveName">月见湾</span></p>
+        <button type="button" id="wait" class="control"><i data-i="pause"></i><span>暂停</span></button>
+        <button type="button" id="end" class="control"><i data-i="exit"></i>提前下车</button>
+      </div>
+    </div>
+  </div>
+  <div class="inside-controls hud" hidden aria-label="窗边座位" role="group">
+    <div class="inside-top">
+      <button type="button" id="outside" title="回到车外" aria-label="回到车外"><i data-i="back"></i><span>车外</span></button>
+      <button type="button" id="seatSound" title="声音" aria-label="打开声音" aria-pressed="false"><i data-i="quiet"></i></button>
+      <button type="button" id="seatSnap" title="拍照" aria-label="拍照"><i data-i="camera"></i></button>
+      <button type="button" id="seatCinema" title="沉浸模式" aria-label="沉浸模式"><i data-i="fullscreen"></i></button>
+    </div>
+    <div class="inside-bottom">
+      <div class="seat-dest">
+        <button type="button" id="seatPrev" aria-label="上一站"><i data-i="prev"></i></button>
+        <span id="seatCity" aria-live="polite">月见湾</span>
+        <button type="button" id="seatNext" aria-label="下一站"><i data-i="next"></i></button>
+      </div>
+      <button type="button" id="seatTime" aria-haspopup="dialog" title="选择时长"><span>5 分钟</span><i data-i="down"></i></button>
+      <button type="button" id="seatGo" class="seat-go">出发<i data-i="arrow"></i></button>
+      <time id="seatCount" hidden></time>
+      <button type="button" id="seatWait" hidden><i data-i="pause"></i><span>暂停</span></button>
+      <button type="button" id="seatEnd" hidden aria-label="提前下车" title="提前下车"><i data-i="exit"></i></button>
+    </div>
+  </div>
+  <div class="clean-bar" hidden><time id="mini"></time><button type="button" id="return" aria-label="退出沉浸" title="退出沉浸"><i data-i="minimize"></i></button></div>
+  <div id="whisper" role="status" aria-live="polite"></div>
+  <div class="sr" aria-live="polite" id="spoken"></div>
+  <noscript>打开 JavaScript 后即可搭乘夜行线。<a href="https://xinglabs.github.io/">回到 XINGLABS</a></noscript>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="inner">
+    <div class="sheet-heading"><button class="go-back" type="button" aria-label="返回" hidden><i data-i="back"></i></button><h2 id="sheet-title" tabindex="-1" autofocus>票夹</h2><button id="close" type="button" aria-label="关闭"><i data-i="close"></i></button></div>
+    <div id="paper"></div>
+  </div>
+</dialog>
+</body>
+</html>

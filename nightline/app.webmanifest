@@ -1,0 +1,15 @@
+{
+  "name": "夜行线 Nightline",
+  "short_name": "夜行线",
+  "lang": "zh-CN",
+  "description": "挑一处车窗风景，留几分钟给自己。抵达后收下一张盖了章的车票。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07142e",
+  "theme_color": "#07142e",
+  "icons": [
+    {"src": "./touch-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./touch-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
