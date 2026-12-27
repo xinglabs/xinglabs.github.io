@@ -133,3 +133,10 @@ body:not(.motion-off) .night-caption:is(:hover,:focus-visible) svg{transform:tra
 
 /* Keep the decorative orbits and word strip inside the scrolling page. */
 @supports(overflow-x:clip){body>main{overflow-x:clip}}
+
+.night-copy .night-book{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-10px 0;letter-spacing:.15em;font-size:11px;color:#ffbdac}
+.night-book span{color:#bd7070}
+.night-book b{font:400 16px/1 var(--sans);transition:transform .28s}
+.night-book:is(:hover,:focus-visible){color:#fff1db}
+body:not(.motion-off) .night-book:is(:hover,:focus-visible) b{transform:translate(2px,-2px)}
+@media(max-width:620px){.night-copy .night-book{gap:10px;font-size:10px;letter-spacing:.11em}}

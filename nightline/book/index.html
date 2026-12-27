@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#101f30">
+ <title>夜行线 · 旅行收藏册</title>
+ <meta name="description" content="月见湾的第一班车要开了。随手抽张票，走进有四座车站、会下雪也会开花的海岛。">
+ <link rel="canonical" href="https://xinglabs.github.io/nightline/book/">
+ <meta property="og:title" content="夜行线 · 旅行收藏册">
+ <meta property="og:description" content="跟着猫司机阿橘搭一班电车。从 24 张旅行签里抽一张，看看今天去哪儿。">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://xinglabs.github.io/nightline/book/cover.jpg">
+ <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+ <meta property="og:url" content="https://xinglabs.github.io/nightline/book/">
+ <link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="../media/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="icon" href="../mark.svg">
+ <link rel="stylesheet" href="./book.css">
+ <script defer src="./book.js"></script>
+</head>
+<body>
+<a id="skip" href="#departures">直接去选行程</a>
+<header id="navbar">
+ <div class="frame headRow">
+  <a id="brand" href="#cover" aria-label="夜行线旅行收藏册，返回封面">
+   <svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg>
+   <span>NIGHTLINE<small>旅行收藏册</small></span>
+  </a>
+  <nav id="primary" aria-label="收藏册目录">
+   <a href="#departures">旅行</a><a href="#cinema">短片</a><a href="#pictures">画廊</a><a href="#atelier">工坊</a>
+  </nav>
+  <nav id="tools" aria-label="收藏册工具">
+    <button class="bubble" id="sound" aria-pressed="false" title="打开海浪声和车铃  M" aria-label="打开海浪声和车铃"><i data-mark="quiet"></i></button>
+    <button class="bubble" id="shelfBtn" data-shelf aria-haspopup="dialog" title="旅行签  24 张" aria-label="查看全部旅行签"><i data-mark="ticket"></i><b hidden></b></button>
+
+    <a class="shortcut" data-path="ride" data-web>到车站<i data-mark="north"></i></a>
+    <button id="burger" class="bubble" title="打开目录" aria-label="打开目录" aria-haspopup="dialog"><i data-mark="menu"></i></button>
+  </nav>
+ </div>
+</header>
+<main>
+ <section id="cover" aria-labelledby="mainTitle">
+   <div id="ocean">
+     <div id="flat"></div>
+     <canvas id="model" aria-label="立体电车。播放或拖动下方路线，从月见湾行驶到雨灯市。"></canvas>
+     <canvas id="before" hidden aria-hidden="true"></canvas>
+   </div>
+   <div class="shade"></div>
+   <div class="frame hero">
+    <div class="billing">
+      <p id="topline"><span></span> XINGLABS &nbsp; / &nbsp; 002</p>
+      <h1 id="mainTitle">夜行线<svg id="burst" viewBox="0 0 90 96" aria-hidden="true"><path d="M45 2c3.6 29.5 11 39.6 42 44-31 4.5-38.4 14.6-42 45C41.3 60.6 34 50.5 3 46 34 41.6 41.3 31.5 45 2Z"/></svg></h1>
+      <p id="motto"><span class="placesIntro">一座小岛，四座车站。<br></span>今天，跟猫司机阿橘去海边。</p>
+      <div id="boarding">
+       <button class="pill warm" data-draw aria-haspopup="dialog"><i data-mark="ticket"></i>抽张车票</button>
+       <a class="pill pearl" data-path="island">自己开车<i data-mark="north"></i></a>
+      </div>
+    </div>
+    <button id="mio" hidden title="向阿橘打招呼" aria-label="向阿橘打招呼"><span hidden>早呀！</span></button>
+    <div id="veilTitle" hidden><strong id="passing">月见湾</strong><small id="passingHint">开往雨灯市</small></div>
+    <div id="ridebar">
+     <div id="tinyride">
+      <button class="roll" id="roll" title="播放 23 秒的封面行程  空格" aria-label="播放封面行程"><i data-mark="play"></i></button>
+      <div id="rail">
+       <div class="railCaption">
+        <span id="nowPlace">月见湾</span><span class="hairline"></span><span id="toPlace">雨灯市</span><span id="elapsed">00:00</span><span class="through"> / </span><span id="alltime">00:23</span>
+       </div>
+       <div id="drive">
+        <div id="gauge"><b></b><span class="middle"></span><span id="knob"></span></div>
+        <input id="seek" type="range" aria-label="封面小岛行程" min="0" max="2300" step="1" value="0">
+        <output hidden for="seek" id="peek"></output>
+       </div>
+      </div>
+     </div>
+     <div id="phases" role="group" aria-label="选择发车时刻">
+      <button class="phase" id="am" aria-label="清晨" aria-pressed="true"><i data-mark="sun"></i><span>清晨</span></button>
+      <button class="phase" id="pm" aria-label="黄昏" aria-pressed="false"><i data-mark="moon"></i><span>黄昏</span></button>
+     </div>
+    </div>
+    <a class="down" href="#departures" aria-label="向下去选行程"><i data-mark="moreDown"></i></a>
+   </div>
+ </section>
+ <section class="paper block" id="departures">
+  <div class="frame">
+   <div class="heading">
+    <div><p class="sectionID">01<span></span> DEPARTURES</p><h2>今天想去哪儿？</h2></div>
+    <button class="link" data-shelf aria-haspopup="dialog"><i data-mark="ticket"></i>我的旅行签 <span id="collected">0 / 24</span><i data-mark="forward"></i></button>
+   </div>
+   <nav id="trips" class="row4" aria-label="旅行方式">
+    <a class="trip" data-path="ride"><div><img data-src="desktop-3" alt="温暖车厢窗外的雨灯市"></div><h3>坐一趟夜车<i data-mark="north"></i></h3><p>选个靠窗座位，留五分钟听雨。</p></a>
+    <a class="trip" data-path="island"><div><img data-src="album-0" alt="海上的环形铁路"></div><h3>接手驾驶<i data-mark="north"></i></h3><p>掌握刹车时机，把车停在白线旁。</p></a>
+    <a class="trip" data-path="island#map"><div><img data-src="album-7" alt="初雪岭的松露站长和雪人"></div><h3>找猫站长<i data-mark="north"></i></h3><p>跟着旅行图，集齐四座车站的章。</p></a>
+    <a class="trip" data-path="clock"><div><img data-src="arch-17" alt="落日时分的朱弦桥"></div><h3>环岛时钟<i data-mark="north"></i></h3><p>看看此刻的岛，或等一场日落。</p></a>
+   </nav>
+  </div>
+ </section>
+ <section id="cinema" class="block ink">
+  <div class="frame">
+   <div class="heading"><div><p class="sectionID">02<span></span> CINEMA</p><h2>海边放映室</h2></div><span class="tiny">阿橘领衔主演</span></div>
+   <div class="films">
+    <article class="film">
+     <a class="still" data-path="island#day" aria-label="播放互动短片环岛一日">
+      <img data-src="day" alt="早上的红桥与第一班电车"><b><i data-mark="play"></i></b><span>02:00</span>
+     </a>
+     <div><div><h3>环岛一日</h3><p>从第一班车到桥灯亮起，随时换个镜头。</p></div><a class="link" data-path="screen#day">视频版 <i data-mark="north"></i></a></div>
+    </article>
+    <article class="film">
+     <a class="still" data-path="film" aria-label="播放沿途四站">
+      <img data-src="four" alt="橘色晚霞里的列车"><b><i data-mark="play"></i></b><span>00:52</span>
+     </a>
+     <div><div><h3>沿途四站</h3><p>月光、霓虹、雪和晚霞，四扇车窗里的风景。</p></div><a class="link" data-path="film">去放映 <i data-mark="north"></i></a></div>
+    </article>
+   </div>
+  </div>
+ </section>
+ <section id="pictures" class="block paper">
+  <div class="frame">
+   <div class="heading"><div><p class="sectionID">03<span></span> GALLERY</p><h2>把风景带回家</h2></div><a class="link" data-path="clock">打开环岛时钟 <i data-mark="north"></i></a></div>
+   <div id="almanac">
+    <button id="landscape" aria-label="放大预览"><img id="daylight" alt="朱弦桥"><i data-mark="wide"></i></button>
+    <section id="daylightPanel" aria-label="墙纸预览">
+      <div>
+       <div id="hoursTop"><h3 data-web>岛上的光</h3><span id="dayLabel">18:23</span></div>
+
+       <p data-web>同一个地方，24 个时刻。拖动刻度，看天色变换。</p>
+      </div>
+      <div class="places" role="group" aria-label="选择墙纸位置">
+       <button data-place="0" aria-pressed="true"><i data-mark="arch"></i>朱弦桥</button>
+       <button data-place="1" aria-pressed="false"><i data-mark="world"></i>全岛</button>
+       <button data-place="2" aria-pressed="false"><i data-mark="train"></i>月见湾</button>
+      </div>
+      <div id="minipanel">
+       <button id="cycle" class="roll" aria-label="播放一天的光线变化" title="播放一天的光线变化"><i data-mark="play"></i></button>
+       <div id="miniHours"><input id="dayStep" type="range" min="0" max="23" step="1" value="17" aria-label="预览时刻"><div aria-hidden="true" id="timeMarks"><span>00:00</span><span>06:33</span><span>12:30</span><span>18:23</span><span>22:50</span></div></div>
+      </div>
+      <div class="getAuthor">
+       <a class="pill dark" id="fullTime" data-web>进入此刻<i data-mark="north"></i></a>
+
+
+       <button data-web id="finish" class="link">保存预览<i data-mark="keepMap"></i></button>
+      </div>
+    </section>
+   </div>
+   <div id="albumHead">
+    <div class="tabs" id="albumTabs" role="group" aria-label="相册选择">
+      <button data-album="0" aria-pressed="true">环岛摄影集</button>
+      <button data-album="1" aria-pressed="false">电脑壁纸</button>
+      <button data-album="2" aria-pressed="false">手机壁纸</button>
+    </div>
+    <div class="arrows">
+      <span class="index" id="pageState">01 / 16</span>
+      <button class="bubble" id="prevSet" aria-label="上一组"><i data-mark="prev"></i></button><button class="bubble" id="nextSet" aria-label="下一组"><i data-mark="next"></i></button>
+    </div>
+   </div>
+   <section id="rack" aria-label="照片，向左右滚动查看更多"></section>
+   <div class="albumFoot"><p id="format"></p><button data-web data-browse class="link">看大图 <i data-mark="wide"></i></button></div>
+  </div>
+ </section>
+ <section class="block sand" id="atelier">
+  <div class="frame">
+   <div class="heading"><div><p class="sectionID">04<span></span> WORKSHOP</p><h2>亲手拼一辆车</h2></div></div>
+   <div class="crafts">
+    <article class="craft">
+      <a class="craftPhoto" data-path="works"><img data-src="modelwork" alt="分解成多个部件的海盐蓝电车"></a>
+      <div><h3>模型工坊</h3><p>从转向架开始，装好驾驶室、车顶和集电弓。再给它选一身喜欢的颜色。</p><a data-path="works" class="link">装一辆 06 号车 <i data-mark="north"></i></a></div>
+    </article>
+    <article class="craft">
+      <a class="craftPhoto" data-path="paper"><img data-src="hand" alt="折好的 06 号纸电车和展开图"></a>
+      <div><h3>纸上电车</h3><p>两张 A4 纸就能折出一辆电车。挑选站牌，跟着立体演示一步一步来。</p><a data-path="paper" class="link">挑选纸模 <i data-mark="north"></i></a></div>
+    </article>
+   </div>
+   <div class="strip atlasRow">
+    <i data-mark="map"></i><div><b>环岛旅行图</b><p>横向 A4，双面短边翻转，对折就可以带走。</p></div>
+    <a class="link" data-path="map">打开折页 <i data-mark="north"></i></a>
+   </div>
+
+  </div>
+ </section>
+</main>
+<footer id="final" class="ink">
+ <div class="frame">
+  <div><span class="signature">夜行线</span><span>NIGHTLINE <b></b> XINGLABS</span></div>
+  <nav aria-label="更多内容">
+
+   <button data-help="about">关于创作</button>
+
+   <a data-web href="../../">个人主页 <i data-mark="north"></i></a>
+   <a href="#cover" class="bubble" aria-label="回到封面"><i data-mark="rise"></i></a>
+  </nav>
+ </div>
+</footer>
+<dialog id="slip" aria-labelledby="ticketLabel">
+ <div class="dialogBar">
+  <button id="history" aria-label="上一张旅行签"><i data-mark="prev"></i>上一张</button>
+  <span>TRAVEL TICKET</span>
+  <button class="bubble" data-close aria-label="关闭车票"><i data-mark="close"></i></button>
+ </div>
+ <article id="coupon">
+   <div id="ticketView">
+    <img id="ticketArt" alt="">
+    <span id="ticketStop">月见湾</span>
+    <div id="ticketSeries"><i data-mark="train"></i> NIGHTLINE</div>
+   </div>
+   <div id="ticketPage">
+     <div id="ticketMain">
+      <div class="ticketIndex"><span id="ticketMood"></span><span id="serial">NL 01 / 24</span></div>
+      <h2 id="ticketLabel"></h2>
+      <p id="ticketHint"></p>
+     </div>
+     <div class="perforation"></div>
+     <div id="stub">
+       <canvas id="symbol" width="205" height="205" aria-label="用手机扫码打开这张旅行签的网页版"></canvas>
+       <span>扫一扫，<br>带上这张票</span>
+       <button id="keep" aria-pressed="false"><i data-mark="stamp"></i><span>盖章收藏</span></button>
+     </div>
+   </div>
+ </article>
+ <div class="ticketActions">
+  <button class="pill" id="reroll"><i data-mark="flip"></i>换一张</button>
+  <a class="pill warm" id="ticketGo"><span>出发</span><i data-mark="north"></i></a>
+ </div>
+ <div class="ticketFoot">
+  <button id="saveTicket"><i data-mark="keepMap"></i>存成图片</button>
+  <button id="shareTicket"><i data-mark="chain"></i>复制链接</button>
+  <button data-shelf><i data-mark="ticket"></i>看全部</button>
+ </div>
+ <input type="text" readonly hidden aria-label="旅行签网址" id="address">
+</dialog>
+<dialog id="shelf" class="window" aria-labelledby="shelfTitle">
+ <div class="cap">
+   <div><p class="sectionID">NIGHTLINE<span></span>24 TICKETS</p><h2 id="shelfTitle">旅行签</h2></div>
+   <button class="bubble" data-close aria-label="关闭旅行签"><i data-mark="close"></i></button>
+ </div>
+ <div class="shelfTop"><p id="keepCount"></p><a class="link" data-path="stock" target="_blank" rel="noopener" title="六页 A4 纸，24 张旅行签"><i data-mark="plan"></i>打印</a><button class="link" data-draw><i data-mark="die"></i>抽一张</button></div>
+ <div class="tabs" id="filter" role="group" aria-label="按游玩方式筛选"></div>
+ <div class="list" id="deckList"></div>
+</dialog>
+<dialog id="pictureRoom" aria-labelledby="bigTitle">
+ <div id="blackBar">
+   <button class="bubble" id="zoom" aria-label="放大" title="放大"><i data-mark="plus"></i></button>
+   <button class="bubble" data-close aria-label="关闭大图"><i data-mark="close"></i></button>
+ </div>
+ <div id="stagePhoto">
+  <img id="bigImage" alt="" draggable="false">
+ </div>
+ <button id="leftImage" class="bubble" aria-label="上一幅"><i data-mark="prev"></i></button>
+ <button id="rightImage" class="bubble" aria-label="下一幅"><i data-mark="next"></i></button>
+ <div id="blackFoot"><div><span id="bigNumber"></span><h2 id="bigTitle"></h2></div><a id="bigGrab" class="pill pearl" download><i data-mark="keepMap"></i><span>取原图</span></a></div>
+</dialog>
+
+<dialog class="window" id="desk" aria-labelledby="deskTitle">
+ <div class="cap">
+  <div><p class="sectionID" id="deskKicker">NIGHTLINE</p><h2 id="deskTitle"></h2></div>
+  <button class="bubble" data-close aria-label="关闭"><i data-mark="close"></i></button>
+ </div>
+ <div id="guidebook"></div>
+</dialog>
+<dialog class="window" id="menu" aria-labelledby="pageList">
+ <div class="cap"><h2 id="pageList">收藏册目录</h2><button class="bubble" data-close aria-label="关闭目录"><i data-mark="close"></i></button></div>
+ <nav id="chapters">
+  <a href="#departures"><span>01</span>旅行<i data-mark="moreDown"></i></a>
+  <a href="#cinema"><span>02</span>短片<i data-mark="moreDown"></i></a>
+  <a href="#pictures"><span>03</span>画廊<i data-mark="moreDown"></i></a>
+  <a href="#atelier"><span>04</span>工坊<i data-mark="moreDown"></i></a>
+
+  <a data-web data-path="ride"><i data-mark="train"></i>回到车站<i data-mark="north"></i></a>
+  <button data-shelf><i data-mark="ticket"></i>我的旅行签<i data-mark="forward"></i></button>
+ </nav>
+</dialog>
+<div id="status" role="status" hidden></div>
+<noscript>请打开 JavaScript 以浏览旅行收藏册。</noscript>
+</body>
+</html>
