@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#123444">
+ <title>环岛时钟 · 夜行线</title>
+ <meta name="description" content="跟着当地时间，一天看一座岛。拖动时间轴看第一缕晨光，等一列小电车路过亮灯的朱弦桥。">
+ <link rel="canonical" href="https://xinglabs.github.io/nightline/time/">
+ <meta property="og:title" content="环岛时钟 · 夜行线">
+ <meta property="og:description" content="用两分钟走过海边小岛的一天，或把喜欢的时刻留在桌上。">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://xinglabs.github.io/nightline/time/">
+ <meta property="og:image" content="https://xinglabs.github.io/nightline/time/cover.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <link rel="icon" href="../mark.svg">
+ <link rel="preload" href="../media/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="../island/heading.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="./time.css">
+ <script defer src="./time.js"></script>
+</head>
+<body data-sky="night" data-mode="live" data-shot="arch">
+ <main id="place" aria-label="环岛时钟">
+   <div id="horizon">
+    <div id="panorama" aria-hidden="true"></div>
+    <canvas id="ls" aria-label="环岛线立体时钟，向左右拖动体验日夜变化。"></canvas>
+    <canvas id="veil" aria-hidden="true" hidden></canvas>
+   </div>
+   <header id="mast" class="controls">
+    <a id="home" href="../" title="回到夜行线" aria-label="回到夜行线">
+     <svg viewBox="0 0 57 45" fill="none" aria-hidden="true" class="mark">
+        <path d="M16.5 28.4V15.8c0-4.6 2.9-6.5 10.8-6.5S38 11.2 38 15.8v12.6a4 4 0 0 1-4 4H20.5a4 4 0 0 1-4-4zM18 22.4h18m-14.6 10-4.8 7.2m16.6-7.2 4.9 7.2m-19-2.1h16.5M25 14h4.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 18h7M1 23h10m-5 5h5m32-5h9m-9 5h6" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="21.9" cy="27.6" r="1.85"/><circle cx="32.5" cy="27.6" r="1.85"/></g>
+        <path d="M44.8 1c1.1 6.2 2.6 7.7 8.8 8.8-6.2 1.1-7.7 2.6-8.8 8.8-1.1-6.2-2.6-7.7-8.8-8.8 6.2-1.1 7.7-2.6 8.8-8.8Z" fill="#ffab65"/>
+      </svg><span>环岛时钟<small>NIGHTLINE</small></span>
+    </a>
+    <nav id="tools" aria-label="时钟工具">
+     <button id="audio" title="海浪声  M" aria-label="海浪声" aria-pressed="false"><i data-icon="quiet"></i></button>
+     <button id="photograph" title="保存风景  K" aria-label="保存风景" aria-haspopup="dialog"><i data-icon="camera"></i></button>
+     <button id="full" title="全屏  F" aria-label="全屏"><i data-icon="fullscreen"></i></button>
+     <button id="options" title="时钟设置和快捷键" aria-label="时钟设置和快捷键" aria-haspopup="dialog"><i data-icon="settings"></i></button>
+    </nav>
+   </header>
+   <div id="clock" role="timer" aria-live="off">
+    <time id="digits"><span id="hours"><span>0</span><span>0</span></span><b aria-hidden="true">:</b><span id="minutes"><span>0</span><span>0</span></span></time>
+    <p id="cal"><span id="dateText"></span><b></b><span id="weekday"></span></p>
+   </div>
+   <div class="controls" id="deck">
+    <span id="cue" hidden>左右拖动，看看别的时刻</span>
+    <button id="window" class="glass" aria-haspopup="dialog" aria-label="取景位置">
+     <i data-icon="arch"></i><span id="viewName">朱弦桥</span><i data-icon="down"></i>
+    </button>
+    <div id="console" class="glass">
+     <button id="lapse" title="两分钟看完一天  空格" aria-label="两分钟看完一天" aria-pressed="false"><i data-icon="play"></i></button>
+     <div id="track">
+      <div id="spectrum"><div id="ridge"></div><div id="point"></div></div>
+      <div id="ticks" aria-hidden="true"></div>
+      <div id="stops" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <input id="seek" type="range" min="0" max="1439" step="1" aria-label="一天中的时间，按方向键调整">
+      <output id="readout" for="seek" hidden></output>
+     </div>
+     <button id="current" aria-label="回到现在" title="回到现在  T"><b></b><span>实时</span></button>
+    </div>
+   </div>
+   <button id="show" class="glass" aria-label="恢复时钟" title="恢复时钟  H" hidden><i data-icon="timer"></i></button>
+   <span id="system" role="status" hidden></span>
+   <dialog id="paper" aria-labelledby="subtitle">
+    <section id="inside">
+     <div class="cap"><div><span id="kicker">NIGHTLINE</span><h2 id="subtitle"></h2></div><button id="exit" aria-label="关闭"><i data-icon="close"></i></button></div>
+     <div id="contents"></div>
+     <p id="result" role="status" hidden></p>
+    </section>
+   </dialog>
+ </main>
+ <noscript>打开 JavaScript 即可看环岛时钟。</noscript>
+</body>
+</html>
